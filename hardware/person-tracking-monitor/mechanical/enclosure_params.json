@@ -1,0 +1,60 @@
+{
+  "model_version": "v1.0",
+  "electronics_case": {
+    "outer_width": 118.0,
+    "outer_depth": 82.0,
+    "base_height": 27.0,
+    "floor_thickness": 3.0,
+    "wall_thickness": 3.0,
+    "lid_thickness": 2.4,
+    "lid_clearance": 0.35,
+    "corner_screw_inset": 7.0,
+    "m3_clearance": 3.4,
+    "usb_opening_width": 16.0,
+    "usb_opening_height": 9.0,
+    "power_opening_width": 12.0,
+    "power_opening_height": 9.0
+  },
+  "camera_cradle": {
+    "plate_width": 100.0,
+    "plate_depth": 34.0,
+    "plate_thickness": 4.0,
+    "strap_slot_width": 18.0,
+    "strap_slot_depth": 4.0,
+    "strap_slot_offset_x": 31.0,
+    "interface_slot_length": 24.0,
+    "interface_slot_width": 4.2,
+    "camera_width_min": 38.0,
+    "camera_width_max": 92.0
+  },
+  "mg90s_reference": {
+    "body_width": 22.8,
+    "body_depth": 12.2,
+    "body_height": 28.5,
+    "flange_width": 32.5,
+    "flange_thickness": 2.0
+  },
+  "pan_servo_mount": {
+    "plate_width": 46.0,
+    "plate_depth": 42.0,
+    "plate_thickness": 4.0,
+    "servo_pocket_clearance": 0.8,
+    "corner_screw_inset": 5.5,
+    "m3_clearance": 3.4
+  },
+  "cable_relief": {
+    "base_width": 28.0,
+    "base_depth": 14.0,
+    "base_thickness": 3.0,
+    "prong_width": 4.0,
+    "prong_height": 12.0,
+    "cable_gap": 8.0
+  },
+  "printing": {
+    "nozzle": 0.4,
+    "layer_height": 0.2,
+    "material": "PETG preferred; PLA acceptable for indoor prototype",
+    "wall_loops": 4,
+    "infill_percent": 25
+  }
+}

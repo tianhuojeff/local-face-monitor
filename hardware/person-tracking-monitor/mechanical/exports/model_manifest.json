@@ -1,0 +1,131 @@
+{
+  "model_version": "v1.0",
+  "parts": {
+    "electronics_base": {
+      "triangles": 1552,
+      "bounds_min_mm": [
+        -59.0,
+        -41.0,
+        0.0
+      ],
+      "bounds_max_mm": [
+        59.0,
+        41.0,
+        27.0
+      ],
+      "size_mm": [
+        118.0,
+        82.0,
+        27.0
+      ]
+    },
+    "electronics_lid": {
+      "triangles": 1512,
+      "bounds_min_mm": [
+        -59.0,
+        -41.0,
+        -4.0
+      ],
+      "bounds_max_mm": [
+        59.0,
+        41.0,
+        2.4
+      ],
+      "size_mm": [
+        118.0,
+        82.0,
+        6.4
+      ]
+    },
+    "camera_cradle": {
+      "triangles": 576,
+      "bounds_min_mm": [
+        -50.0,
+        -17.0,
+        0.0
+      ],
+      "bounds_max_mm": [
+        50.0,
+        17.0,
+        12.0
+      ],
+      "size_mm": [
+        100.0,
+        34.0,
+        12.0
+      ]
+    },
+    "pan_servo_mount": {
+      "triangles": 552,
+      "bounds_min_mm": [
+        -23.0,
+        -21.0,
+        0.0
+      ],
+      "bounds_max_mm": [
+        23.0,
+        21.0,
+        7.0
+      ],
+      "size_mm": [
+        46.0,
+        42.0,
+        7.0
+      ]
+    },
+    "cable_relief": {
+      "triangles": 192,
+      "bounds_min_mm": [
+        -14.0,
+        -7.0,
+        0.0
+      ],
+      "bounds_max_mm": [
+        14.0,
+        7.0,
+        18.0
+      ],
+      "size_mm": [
+        28.0,
+        14.0,
+        18.0
+      ]
+    },
+    "assembly_exploded": {
+      "triangles": 4384,
+      "bounds_min_mm": [
+        -59.0,
+        -59.0,
+        0.0
+      ],
+      "bounds_max_mm": [
+        59.0,
+        43.0,
+        100.0
+      ],
+      "size_mm": [
+        118.0,
+        102.0,
+        100.0
+      ]
+    },
+    "system_layout_reference": {
+      "triangles": 4336,
+      "bounds_min_mm": [
+        -50.0,
+        -41.0,
+        0.0
+      ],
+      "bounds_max_mm": [
+        167.0,
+        41.0,
+        102.0
+      ],
+      "size_mm": [
+        217.0,
+        82.0,
+        102.0
+      ]
+    }
+  }
+}

@@ -35,6 +35,14 @@ python face_monitor.py monitor --headless
 python face_monitor.py status
 ```
 
+若某张证据截图确认是本人，但因低头、抬头或侧脸被误报，可在关闭监控后追加该姿态：
+
+```powershell
+python face_monitor.py add-owner-image "证据截图完整路径.jpg"
+```
+
+图片中必须只能检测到一张脸。追加前会自动备份旧模板；不要使用包含陌生人的图片学习。
+
 常用参数：
 
 - `--camera 0`：摄像头编号。

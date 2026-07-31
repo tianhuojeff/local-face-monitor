@@ -1,0 +1,53 @@
+{
+  "stl": {
+    "v2_front_bezel.stl": {
+      "triangles": 2258,
+      "binary_length_ok": true,
+      "finite_coordinates": true,
+      "edges_not_shared_exactly_twice": 0,
+      "watertight_by_edge_count": true
+    },
+    "v2_internal_tray.stl": {
+      "triangles": 3862,
+      "binary_length_ok": true,
+      "finite_coordinates": true,
+      "edges_not_shared_exactly_twice": 0,
+      "watertight_by_edge_count": true
+    },
+    "v2_lower_chassis.stl": {
+      "triangles": 2080,
+      "binary_length_ok": true,
+      "finite_coordinates": true,
+      "edges_not_shared_exactly_twice": 0,
+      "watertight_by_edge_count": true
+    },
+    "v2_ptz_plinth.stl": {
+      "triangles": 1266,
+      "binary_length_ok": true,
+      "finite_coordinates": true,
+      "edges_not_shared_exactly_twice": 0,
+      "watertight_by_edge_count": true
+    },
+    "v2_rear_io_panel.stl": {
+      "triangles": 4266,
+      "binary_length_ok": true,
+      "finite_coordinates": true,
+      "edges_not_shared_exactly_twice": 0,
+      "watertight_by_edge_count": true
+    },
+    "v2_top_deck.stl": {
+      "triangles": 2442,
+      "binary_length_ok": true,
+      "finite_coordinates": true,
+      "edges_not_shared_exactly_twice": 0,
+      "watertight_by_edge_count": true
+    },
+    "v2_usb_cable_arch.stl": {
+      "triangles": 648,
+      "binary_length_ok": true,
+      "finite_coordinates": true,
+      "edges_not_shared_exactly_twice": 0,
+      "watertight_by_edge_count": true
+    }
+  }
+}

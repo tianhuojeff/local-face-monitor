@@ -1,0 +1,67 @@
+{
+  "version": "2.0-review",
+  "design_intent": "compact black desktop face-tracking terminal",
+  "enclosure": {
+    "width_mm": 180.0,
+    "depth_mm": 122.0,
+    "body_height_mm": 84.0,
+    "wall_mm": 3.0,
+    "floor_mm": 3.2,
+    "top_deck_mm": 4.0,
+    "outer_radius_mm": 10.0,
+    "fit_clearance_mm": 0.4,
+    "front_bezel_thickness_mm": 4.0,
+    "rear_panel_thickness_mm": 3.2,
+    "ptz_plinth_width_mm": 72.0,
+    "ptz_plinth_depth_mm": 66.0,
+    "ptz_plinth_height_mm": 6.0
+  },
+  "hardware": {
+    "st7920": {
+      "module_mm": [93.0, 70.0, 13.0],
+      "visible_window_mm": [72.0, 40.0],
+      "mount_pattern_mm": [87.0, 64.0],
+      "status": "nominal_pending_caliper"
+    },
+    "arduino_uno_r3": {
+      "board_mm": [68.6, 53.4, 15.0],
+      "connector_keepout_height_mm": 20.0,
+      "status": "official_outline_nominal_actual_board_pending"
+    },
+    "esp32_s3_devkitc1": {
+      "board_mm": [54.4, 28.0, 14.0],
+      "connector_keepout_mm": 18.0,
+      "status": "official_family_nominal_actual_clone_pending"
+    },
+    "pca9685": {
+      "board_mm": [62.5, 25.5, 15.0],
+      "terminal_keepout_mm": 18.0,
+      "status": "common_module_nominal_pending_caliper"
+    },
+    "yahboom_2dof": {
+      "static_envelope_mm": [80.0, 55.0, 75.0],
+      "pan_limit_deg": [-60.0, 60.0],
+      "tilt_limit_deg": [-35.0, 35.0],
+      "status": "product_family_confirmed_envelope_pending_caliper"
+    },
+    "yb_sg90": {
+      "body_mm": [23.0, 12.2, 29.0],
+      "status": "9g_servo_nominal_pending_caliper"
+    },
+    "usb_camera": {
+      "reference_body_mm": [70.0, 25.0, 24.0],
+      "status": "placeholder_pending_caliper"
+    }
+  },
+  "mechanical_constraints": {
+    "minimum_usb_dynamic_bend_radius_mm": 20.0,
+    "minimum_board_to_wall_clearance_mm": 4.0,
+    "minimum_board_separation_mm": 8.0,
+    "minimum_connector_pull_space_mm": 18.0,
+    "minimum_insulating_standoff_mm": 6.0,
+    "m3_clearance_mm": 3.4,
+    "m3_heatset_hole_mm": 4.2,
+    "screen_edge_clearance_mm": 1.0
+  }
+}
+

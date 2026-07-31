@@ -175,6 +175,40 @@ def cmd_register(camera: int, samples: int) -> int:
     return 0
 
 
+def cmd_add_owner_image(image_path: Path) -> int:
+    """Append one confirmed owner pose from an existing image."""
+    if not image_path.is_file():
+        raise RuntimeError(f"图片不存在：{image_path}")
+    encoded = np.fromfile(image_path, dtype=np.uint8)
+    frame = cv2.imdecode(encoded, cv2.IMREAD_COLOR)
+    if frame is None:
+        raise RuntimeError(f"无法读取图片：{image_path}")
+
+    engine = FaceEngine()
+    faces = engine.detect(frame)
+    if len(faces) != 1:
+        raise RuntimeError(f"必须且只能检测到一张人脸，当前检测到 {len(faces)} 张")
+    feature = engine.embedding(frame, faces[0])
+    owner = load_owner_profile()
+    before_similarity = max_owner_similarity(feature, owner)
+    if before_similarity >= 0.95:
+        logging.info("该姿态已被本人模板充分覆盖（相似度 %.3f），无需重复添加", before_similarity)
+        return 0
+
+    backup = OWNER_PROFILE.with_name(f"owner_embeddings_{datetime.now():%Y%m%d_%H%M%S}.bak.npy")
+    np.save(backup, owner)
+    updated = np.vstack((owner, feature.reshape(1, -1))).astype(np.float32)
+    np.save(OWNER_PROFILE, updated)
+    logging.info(
+        "已追加本人图片模板：原相似度 %.3f，模板数 %d -> %d，备份=%s",
+        before_similarity,
+        len(owner),
+        len(updated),
+        backup,
+    )
+    return 0
+
+
 def write_unknown_event(frame: np.ndarray, face_count: int, similarity: float, save_snapshot: bool) -> str:
     ensure_dirs()
     event_id = uuid.uuid4().hex[:12]
@@ -183,8 +217,22 @@ def write_unknown_event(frame: np.ndarray, face_count: int, similarity: float, s
     if save_snapshot:
         filename = f"{timestamp:%Y%m%d_%H%M%S}_{event_id}.jpg"
         target = SNAPSHOT_DIR / filename
-        cv2.imwrite(str(target), frame, [cv2.IMWRITE_JPEG_QUALITY, 90])
-        snapshot_path = str(target.relative_to(BASE_DIR))
+        try:
+            # imencode + tofile is reliable with Chinese Windows paths, while
+            # cv2.imwrite may silently fail on some OpenCV builds.
+            encoded_ok, encoded = cv2.imencode(
+                ".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 90]
+            )
+            if not encoded_ok:
+                raise RuntimeError("OpenCV JPEG encoding failed")
+            encoded.tofile(target)
+            if not target.exists() or target.stat().st_size == 0:
+                raise RuntimeError("snapshot file was not written")
+            # Evidence lives on Desktop, outside BASE_DIR. Store the absolute
+            # path instead of trying to force an invalid project-relative path.
+            snapshot_path = str(target.resolve())
+        except Exception:
+            logging.exception("保存陌生人证据截图失败；监控将继续运行")
     record = {
         "event_id": event_id,
         "timestamp": timestamp.isoformat(timespec="seconds"),
@@ -193,14 +241,20 @@ def write_unknown_event(frame: np.ndarray, face_count: int, similarity: float, s
         "max_owner_similarity": round(similarity, 4),
         "snapshot": snapshot_path,
     }
-    new_csv = not CSV_LOG.exists()
-    with CSV_LOG.open("a", newline="", encoding="utf-8-sig") as handle:
-        writer = csv.DictWriter(handle, fieldnames=record.keys())
-        if new_csv:
-            writer.writeheader()
-        writer.writerow(record)
-    with JSONL_LOG.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+    try:
+        new_csv = not CSV_LOG.exists()
+        with CSV_LOG.open("a", newline="", encoding="utf-8-sig") as handle:
+            writer = csv.DictWriter(handle, fieldnames=record.keys())
+            if new_csv:
+                writer.writeheader()
+            writer.writerow(record)
+    except Exception:
+        logging.exception("写入陌生人 CSV 日志失败；监控将继续运行")
+    try:
+        with JSONL_LOG.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+    except Exception:
+        logging.exception("写入陌生人 JSONL 日志失败；监控将继续运行")
     logging.warning("记录陌生人事件 %s（人脸数=%d）", event_id, face_count)
     return event_id
 
@@ -291,9 +345,15 @@ def cmd_monitor(camera: int, threshold: float, confirm_frames: int, cooldown: fl
                         color = (0, 255, 0) if label == "OWNER" else (0, 0, 255)
                         cv2.rectangle(evidence, (x, y), (x + w, y + h), color, 2)
                         cv2.putText(evidence, f"{label} {score:.2f}", (x, max(20, y - 8)), cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
-                    write_unknown_event(evidence, len(faces), max(unknown_scores), save_snapshot)
-                    pending_events += 1
-                    latest_unknown_time = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S")
+                    try:
+                        write_unknown_event(evidence, len(faces), max(unknown_scores), save_snapshot)
+                    except Exception:
+                        # An evidence/logging problem must never terminate the
+                        # long-running camera monitor.
+                        logging.exception("记录陌生人事件失败；监控将继续运行")
+                    else:
+                        pending_events += 1
+                        latest_unknown_time = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S")
                     last_event = now
                     streak = 0
                 if owner_is_away and owner_streak >= 3:
@@ -370,6 +430,8 @@ def build_parser() -> argparse.ArgumentParser:
     register.add_argument("name", choices=["owner"], help="固定为 owner")
     register.add_argument("--camera", type=int, default=0)
     register.add_argument("--samples", type=int, default=60)
+    add_owner_image = sub.add_parser("add-owner-image", help="从一张确认误报的图片追加本人姿态模板")
+    add_owner_image.add_argument("image", type=Path)
     monitor = sub.add_parser("monitor", help="启动陌生人监控")
     monitor.add_argument("--camera", type=int, default=0)
     monitor.add_argument("--threshold", type=float, default=0.32)
@@ -391,6 +453,8 @@ def main() -> int:
             return cmd_doctor(args.camera, args.download_models)
         if args.command == "register":
             return cmd_register(args.camera, args.samples)
+        if args.command == "add-owner-image":
+            return cmd_add_owner_image(args.image)
         if args.command == "monitor":
             return cmd_monitor(args.camera, args.threshold, args.confirm_frames, args.cooldown, args.headless, not args.no_snapshot, args.process_every, args.away_seconds)
         return cmd_status()
