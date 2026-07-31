@@ -2,6 +2,14 @@
 
 本工具只区分“本人”和“陌生人”。检测到陌生人持续进入摄像头区域后，会在本机保存事件日志与证据截图，不联网、不上传。
 
+## 桌面机器人扩展
+
+仓库已包含基于 ESP32-S3、PCA9685、双轴云台和 UNO/ST7920 状态屏的桌面人脸跟踪机器人扩展。
+
+- [公开项目进度](hardware/person-tracking-monitor/PUBLIC_PROGRESS.md)
+- [硬件项目入口](hardware/person-tracking-monitor/README.md)
+- [U航 / AheadForm 实时视觉与算力研究](hardware/person-tracking-monitor/reports/research_20260801_aheadform_realtime_vision_compute.md)
+
 ## 首次使用
 
 双击 `首次注册本人.bat`，按窗口提示依次正视、抬头、低头、左右转头。采集 60 张后会自动生成覆盖多角度的本人模板。

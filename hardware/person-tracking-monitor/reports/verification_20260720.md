@@ -37,7 +37,7 @@ runtime\electronics_toolchain\platformio-venv\Scripts\pio.exe run --project-dir 
 - ArduinoJson：7.4.3
 - RAM：18,808 / 327,680 bytes（5.7%）
 - Flash：294,817 / 3,342,336 bytes（8.8%）
-- 输出：`C:\Users\25406\AppData\Local\Temp\codex_pio_build\person_tracking_monitor\esp32-s3-devkitc-1\firmware.bin`
+- 输出：`%TEMP%\codex_pio_build\person_tracking_monitor\esp32-s3-devkitc-1\firmware.bin`
 
 首次编译暴露 ArduinoJson 7 不允许直接比较字段代理对象，已改为显式 `.as<int>()` 后通过。
 

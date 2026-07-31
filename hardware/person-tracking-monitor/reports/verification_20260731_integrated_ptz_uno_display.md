@@ -5,7 +5,7 @@
 
 ## 完成范围
 
-- Windows PC 使用 camera 1 运行 YuNet + SFace，本地 OWNER 模板为 89 条归一化 embedding。
+- Windows PC 使用 camera 1 运行 YuNet + SFace，本地 OWNER 使用已校验的多角度归一化 embedding 模板。
 - 只有稳定确认的 `OWNER` 驱动云台；`UNKNOWN` 不驱动，真正丢失后约 0.6 秒禁用输出。
 - 人脸大 roll 角支持 normal / CW / CCW / 180 度搜索，检测框坐标逆映射回原画面，云台轴方向不随识别方向变化。
 - ESP32-S3 通过 CH340 串口接收 JSON 运动命令，PCA9685 保持 `PAN_CHANNEL=1` / `TILT_CHANNEL=0`，安全限位保持 pan 20–160° / tilt 35–135°。
@@ -42,7 +42,7 @@
 USB 端口号可能随插口变化，当前已验证的命令为：
 
 ```powershell
-D:\pycharm\python.exe pc\live_face_tracking.py --camera 1 --port COM9 --display-port COM5 --invert-pan --rotate none
+python pc\live_face_tracking.py --camera 1 --port COM9 --display-port COM5 --invert-pan --rotate none
 ```
 
 ## 剩余 V1 验收
