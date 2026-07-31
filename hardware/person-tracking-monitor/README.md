@@ -30,6 +30,7 @@ PCA9685（稳定舵机 PWM）
 - `tests/test_tracking_controller.py`：限位、死区、速率限制测试。
 - `firmware/`：ESP32-S3 + PCA9685 固件骨架。
 - `mechanical/`：保留 V1 参数化模型；`mechanical/v2/` 是包含 ST7920、UNO、ESP32-S3、PCA9685、顶部云台和集中 I/O 的当前外壳评审版。
+- `reports/research_20260801_aheadform_realtime_vision_compute.md`：U航 / AheadForm 实时视觉、模型分层、公开算力证据与本项目晋级门槛。
 
 ## 最小验收顺序
 
