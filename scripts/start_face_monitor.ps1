@@ -8,6 +8,12 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+trap {
+    Write-Host "Face monitor startup failed: $($_.Exception.Message)" -ForegroundColor Red
+    Read-Host "Press Enter to close"
+    exit 1
+}
+
 $publishRoot = Split-Path -Parent $PSScriptRoot
 $workspaceRoot = Split-Path -Parent (Split-Path -Parent $publishRoot)
 $localTrackingScript = Join-Path $workspaceRoot "hardware\person-tracking-monitor\pc\live_face_tracking.py"
@@ -112,4 +118,9 @@ if ($mode -eq "integrated-ptz") {
 }
 
 & $pythonPath @arguments
-exit $LASTEXITCODE
+$monitorExit = $LASTEXITCODE
+if ($monitorExit -ne 0) {
+    Write-Host "Face monitor exited with code $monitorExit." -ForegroundColor Red
+    Read-Host "Press Enter to close"
+}
+exit $monitorExit

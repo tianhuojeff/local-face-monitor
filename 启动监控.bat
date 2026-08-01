@@ -5,7 +5,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\start_face
 set "MONITOR_EXIT=%ERRORLEVEL%"
 if not "%MONITOR_EXIT%"=="0" (
     echo.
-    echo 启动失败，错误码 %MONITOR_EXIT%。窗口将保留以便查看错误。
+    echo Face monitor failed with exit code %MONITOR_EXIT%.
     pause
 )
 exit /b %MONITOR_EXIT%
